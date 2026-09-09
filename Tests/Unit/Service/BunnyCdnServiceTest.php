@@ -9,6 +9,7 @@ use Mfd\BunnyCdn\Http\BunnyApiClient;
 use Mfd\BunnyCdn\Message\RetryPurgeTagMessage;
 use Mfd\BunnyCdn\Message\RetryPurgeUrlMessage;
 use Mfd\BunnyCdn\Service\BunnyCdnService;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Http\Message\UriInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -36,7 +37,7 @@ final class BunnyCdnServiceTest extends UnitTestCase
         return $extensionConfiguration;
     }
 
-    private function createMessageBus(): MessageBusInterface&\PHPUnit\Framework\MockObject\MockObject
+    private function createMessageBus(): MessageBusInterface&MockObject
     {
         $messageBus = $this->createMock(MessageBusInterface::class);
         $messageBus->method('dispatch')->willReturnCallback(

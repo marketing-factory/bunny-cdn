@@ -25,13 +25,11 @@ return RectorConfig::configure()
         __DIR__ . '/ext_localconf.php',
     ])
     // uncomment to reach your current PHP version
-    // ->withPhpSets()
-    ->withPhpVersion(PhpVersion::PHP_82)
+    ->withPhpSets(php82: true)
+    ->withImportNames(importShortClasses: false)
+    ->withPreparedSets(codeQuality: true, codingStyle: true)
+    ->withAttributesSets(symfony: true)
     ->withSets([
-        // Rector rules
-        SetList::CODE_QUALITY,
-        LevelSetList::UP_TO_PHP_82,
-
         Typo3SetList::CODE_QUALITY,
         Typo3SetList::GENERAL,
         Typo3LevelSetList::UP_TO_TYPO3_14,
@@ -40,7 +38,7 @@ return RectorConfig::configure()
     ])
     // To have a better analysis from PHPStan, we teach it here some more things
     ->withPHPStanConfigs([Typo3Option::PHPSTAN_FOR_RECTOR_PATH])
-    ->withImportNames(true, true, false, true)
+    ->withImportNames(true, true, false)
     ->withRules([
         AddVoidReturnTypeWhereNoReturnRector::class,
         //        ConvertImplicitVariablesToExplicitGlobalsRector::class,

@@ -14,19 +14,19 @@ use TYPO3\CMS\Core\Context\Exception\AspectPropertyNotFoundException;
  *
  * @see https://support.bunny.net/hc/en-us/articles/115003578911
  */
-final class BunnyCdnAspect implements AspectInterface
+final readonly class BunnyCdnAspect implements AspectInterface
 {
     public function __construct(
-        private readonly bool $active,
-        private readonly bool $viaBunny,
-        private readonly ?string $serverId,
-        private readonly ?string $requestId,
-        private readonly ?string $requestCountryCode,
-        private readonly ?string $requestStateCode,
-        private readonly ?bool $mobileDevice,
-        private readonly ?string $connectionId,
-        private readonly ?string $host,
-        private readonly ?string $serverZone,
+        private bool $active,
+        private bool $viaBunny,
+        private ?string $serverId,
+        private ?string $requestId,
+        private ?string $requestCountryCode,
+        private ?string $requestStateCode,
+        private ?bool $mobileDevice,
+        private ?string $connectionId,
+        private ?string $host,
+        private ?string $serverZone,
     ) {}
 
     public function get(string $name): bool|string|null

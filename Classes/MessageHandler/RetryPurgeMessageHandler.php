@@ -16,9 +16,9 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
  * Configuration switch that gates whether such a message gets dispatched in
  * the first place.
  */
-final class RetryPurgeMessageHandler
+final readonly class RetryPurgeMessageHandler
 {
-    public function __construct(private readonly BunnyCdnService $cdnService) {}
+    public function __construct(private BunnyCdnService $cdnService) {}
 
     #[AsMessageHandler]
     public function retryPurgeTag(RetryPurgeTagMessage $message): void

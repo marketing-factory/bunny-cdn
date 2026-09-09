@@ -26,7 +26,9 @@ class BunnyCdnService implements LoggerAwareInterface
     use LoggerAwareTrait;
 
     private const PAGE_TAG_PATTERN = '/^pageId_(\d+)$/';
+
     private const RATE_LIMITED_STATUS_CODE = 429;
+
     private const RETRY_DELAY_MS = 5000;
 
     public function __construct(
