@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Mfd\BunnyCdn\Middleware\BunnyCdnAspectMiddleware;
+use Mfd\BunnyCdn\Middleware\BunnyEdgeServerIpMiddleware;
 use Mfd\BunnyCdn\Middleware\CdnTagHeader;
 
 return [
@@ -20,6 +21,17 @@ return [
             ],
             'before' => [
                 'typo3/cms-frontend/page-resolver',
+            ],
+        ],
+    ],
+    'core' => [
+        'mfd/bunny-cdn/edge-server-ip' => [
+            'target' => BunnyEdgeServerIpMiddleware::class,
+            'after' => [
+                'typo3/cms-core/verify-host-header',
+            ],
+            'before' => [
+                'typo3/cms-core/normalized-params-attribute',
             ],
         ],
     ],

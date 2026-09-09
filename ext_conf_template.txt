@@ -6,3 +6,6 @@ apiKey =
 
 # cat=basic/enable/30; type=boolean; label=Retry rate-limited purges asynchronously: If Bunny answers a purge request with 429 (rate limited), schedule it as a Symfony Messenger message and retry it once, off the request path. Requires a "messenger:consume doctrine" worker process to actually be running somewhere — leave disabled if you don't run one; rate-limited purges are then just dropped and logged, as before.
 asyncRetryEnabled = 0
+
+# cat=basic/enable/40; type=boolean; label=Trust Bunny's edge servers as reverse proxies: If enabled, Bunny's published edge server IPs are appended to SYS/reverseProxyIP on every request, so TYPO3 trusts their X-Forwarded-* headers when resolving the real client IP. Leave disabled if you don't want TYPO3 fetching/caching that IP list, or if you already maintain reverseProxyIP yourself.
+trustEdgeServerIps = 1
