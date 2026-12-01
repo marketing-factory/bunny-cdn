@@ -33,6 +33,15 @@ class BunnyPurgingBackend implements BackendInterface, TaggableBackendInterface
         $this->innerBackend = new $innerBackendClass($innerOptions);
     }
 
+    /**
+     * Core's DatabaseSchemaService only creates cache tables for backends exposing
+     * this method, so it has to be forwarded from the wrapped database backend.
+     */
+    public function getTableDefinitions(): string
+    {
+        return method_exists($this->innerBackend, 'getTableDefinitions') ? $this->innerBackend->getTableDefinitions() : '';
+    }
+
     public function setCache(FrontendInterface $cache): void
     {
         $this->innerBackend->setCache($cache);
