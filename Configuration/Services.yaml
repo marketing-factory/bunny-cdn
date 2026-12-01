@@ -18,5 +18,8 @@ services:
   Mfd\BunnyCdn\ViewHelpers\IsActiveViewHelper:
     public: true
 
+  Mfd\BunnyCdn\ViewHelpers\IsMobileDeviceViewHelper:
+    public: true
+
   Mfd\BunnyCdn\ViewHelpers\IsViaBunnyViewHelper:
     public: true
