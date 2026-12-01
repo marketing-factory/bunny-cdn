@@ -145,6 +145,21 @@ one — pull anything else through the TypoScript bridge above with
 <f:if condition="{bunny:isViaBunny()}">This request came through Bunny.</f:if>
 ```
 
+### Device-dependent content
+
+Use `{bunny:isMobileDevice()}` for content that differs between mobile and
+desktop. Calling it makes the response carry `Vary: CDN-MobileDevice`, so
+Bunny caches the two variants separately (enable *Vary Cache by Mobile
+Device* on the Pull Zone). The signal is stored as an internal cache tag,
+so it also works when TYPO3 serves the page from its own page cache.
+
+```html
+<f:if condition="{bunny:isMobileDevice()}"><f:then>Mobile</f:then><f:else>Desktop</f:else></f:if>
+```
+
+TYPO3's page cache is split by device automatically (when Bunny sends the
+`CDN-MobileDevice` header), so each variant is cached and served separately.
+
 ## Testing
 
 Unit tests use [typo3/testing-framework](https://github.com/TYPO3/testing-framework).

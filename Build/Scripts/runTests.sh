@@ -34,6 +34,7 @@ Options:
     -s <...>
         Test suite to run
             - unit (default): PHP unit tests (Build/UnitTests.xml)
+            - functional: PHP functional tests on SQLite (Build/FunctionalTests.xml)
             - composerInstall: "composer install"
             - composerInstallMax: "composer update", highest dependencies
             - composerInstallMin: "composer update --prefer-lowest"
@@ -106,6 +107,13 @@ case ${TEST_SUITE} in
     unit)
         docker run "${CONTAINER_COMMON_PARAMS[@]}" "${IMAGE_PHP}" \
             php vendor/bin/phpunit -c Build/UnitTests.xml "$@"
+        SUITE_EXIT_CODE=$?
+        ;;
+    functional)
+        docker run "${CONTAINER_COMMON_PARAMS[@]}" \
+            -e typo3DatabaseDriver=pdo_sqlite \
+            "${IMAGE_PHP}" \
+            php vendor/bin/phpunit -c Build/FunctionalTests.xml "$@"
         SUITE_EXIT_CODE=$?
         ;;
     composerInstall)

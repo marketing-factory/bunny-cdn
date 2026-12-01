@@ -25,6 +25,12 @@ class CdnTagHeader implements MiddlewareInterface
      */
     private const MAX_HEADER_LENGTH = 1024;
 
+    /**
+     * Internal marker tag set by `{bunny:isMobileDevice()}`; never sent as CDN-Tag,
+     * turned into `Vary: CDN-MobileDevice` instead.
+     */
+    public const VARY_MOBILE_DEVICE_TAG = 'bunny_vary_mobile_device';
+
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $response = $handler->handle($request);
@@ -35,6 +41,11 @@ class CdnTagHeader implements MiddlewareInterface
         }
 
         $tagNames = array_map(static fn(CacheTag $cacheTag): string => $cacheTag->name, $collector->getCacheTags());
+        $varyOnMobileDevice = in_array(self::VARY_MOBILE_DEVICE_TAG, $tagNames, true);
+        $tagNames = array_values(array_diff($tagNames, [self::VARY_MOBILE_DEVICE_TAG]));
+        if ($varyOnMobileDevice) {
+            $response = $response->withAddedHeader('Vary', 'CDN-MobileDevice');
+        }
         if ($tagNames === []) {
             return $response;
         }

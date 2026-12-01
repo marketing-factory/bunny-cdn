@@ -1,0 +1,8 @@
+page = PAGE
+page.10 = FLUIDTEMPLATE
+page.10.template = TEXT
+page.10.template.value (
+    <html xmlns:bunny="http://typo3.org/ns/Mfd/BunnyCdn/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:if condition="{bunny:isMobileDevice()}"><f:then>MOBILE</f:then><f:else>DESKTOP</f:else></f:if>
+    </html>
+)

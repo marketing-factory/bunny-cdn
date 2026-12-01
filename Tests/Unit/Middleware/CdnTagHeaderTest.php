@@ -66,4 +66,18 @@ final class CdnTagHeaderTest extends UnitTestCase
 
         self::assertSame(1024, strlen($response->getHeaderLine('CDN-Tag')));
     }
+
+    public function testMobileDeviceMarkerBecomesVaryHeaderAndIsNotSentAsTag(): void
+    {
+        $collector = new CacheDataCollector();
+        $collector->addCacheTags(new CacheTag('pageId_5'), new CacheTag(CdnTagHeader::VARY_MOBILE_DEVICE_TAG));
+
+        $request = (new ServerRequest('https://example.com/'))
+            ->withAttribute('frontend.cache.collector', $collector);
+
+        $response = (new CdnTagHeader())->process($request, $this->createHandlerReturning(new Response()));
+
+        self::assertSame('CDN-MobileDevice', $response->getHeaderLine('Vary'));
+        self::assertSame('pageId_5', $response->getHeaderLine('CDN-Tag'));
+    }
 }
