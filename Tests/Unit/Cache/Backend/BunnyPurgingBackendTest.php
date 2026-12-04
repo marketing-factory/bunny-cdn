@@ -6,6 +6,7 @@ namespace Mfd\BunnyCdn\Tests\Unit\Cache\Backend;
 
 use Mfd\BunnyCdn\Cache\Backend\BunnyPurgingBackend;
 use Mfd\BunnyCdn\Service\BunnyCdnService;
+use Mfd\BunnyCdn\Tests\Unit\Cache\Backend\Fixtures\InitializationRequiredBackend;
 use TYPO3\CMS\Core\Cache\Backend\TransientMemoryBackend;
 use TYPO3\CMS\Core\Cache\Frontend\VariableFrontend;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -64,5 +65,29 @@ final class BunnyPurgingBackendTest extends UnitTestCase
         $subject->flushByTags(['pageId_6']);
 
         self::assertFalse($subject->get('entry'));
+    }
+
+    public function testInitializeObjectIsForwardedToInnerBackend(): void
+    {
+        $subject = new BunnyPurgingBackend([
+            'innerBackend' => InitializationRequiredBackend::class,
+            'innerOptions' => [],
+        ]);
+        $subject->setCache(new VariableFrontend('pages', $subject));
+
+        $subject->initializeObject();
+        $subject->set('entry', 'payload');
+
+        self::assertSame('payload', $subject->get('entry'));
+    }
+
+    public function testInitializeObjectIsNoopForInnerBackendWithoutInitializeObject(): void
+    {
+        $subject = $this->createSubject();
+
+        $subject->initializeObject();
+        $subject->set('entry', 'payload');
+
+        self::assertSame('payload', $subject->get('entry'));
     }
 }

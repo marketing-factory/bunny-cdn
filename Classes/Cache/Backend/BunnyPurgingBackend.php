@@ -42,6 +42,18 @@ class BunnyPurgingBackend implements BackendInterface, TaggableBackendInterface
         return method_exists($this->innerBackend, 'getTableDefinitions') ? $this->innerBackend->getTableDefinitions() : '';
     }
 
+    /**
+     * CacheManager only calls initializeObject() on the backend it instantiated, i.e. this
+     * decorator. Backends like RedisBackend connect lazily in there; without forwarding, the
+     * wrapped backend silently stays disconnected and every get()/set() is a no-op.
+     */
+    public function initializeObject(): void
+    {
+        if (is_callable([$this->innerBackend, 'initializeObject'])) {
+            $this->innerBackend->initializeObject();
+        }
+    }
+
     public function setCache(FrontendInterface $cache): void
     {
         $this->innerBackend->setCache($cache);
